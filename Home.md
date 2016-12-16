@@ -37,15 +37,7 @@ Here res instructions on how to compile a single process application base of LCL
 
 8. **IMPORTANT** modify TMainform.FormCreate method as following.
 
-    procedure TMainform.FormCreate(Sender: TObject);
-    begin
-      {$INFO subprocess is set here, comment to use main program as subprocess}
-      {$ifdef darwin}
-      CefSingleProcess:=true;
-      {$else}
-      CefBrowserSubprocessPath := '.' + PathDelim + 'subprocess'{$IFDEF WINDOWS}+'.exe'{$ENDIF};
-      {$endif}
-    end; 
+
 This will enable single process mode, and an external sub process will not be needed
 
 6. compile the project ("simple" executable should generate)
@@ -74,3 +66,14 @@ This will enable single process mode, and an external sub process will not be ne
     ./simple
 
 14.2 or from Finder - double click on simple.app 
+
+### Modified routine
+    procedure TMainform.FormCreate(Sender: TObject);
+    begin
+      {$INFO subprocess is set here, comment to use main program as subprocess}
+      {$ifdef darwin}
+      CefSingleProcess:=true;
+      {$else}
+      CefBrowserSubprocessPath := '.' + PathDelim + 'subprocess'{$IFDEF WINDOWS}+'.exe'{$ENDIF};
+      {$endif}
+    end; 
