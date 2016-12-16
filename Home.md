@@ -25,13 +25,24 @@ Here res instructions on how to compile a single process application base of LCL
 3. open LCLSimple project, available in "Examples" directory of fpcef3
 4. go to Project Options 
 
-4.0 hit "Create Application Bundle" (you should see simple.app directory available in 
+4 hit "Create Application Bundle" (you should see simple.app directory available in 
 
-4.1 make sure that your OS target is "darwin" 
+4 make sure that your OS target is "darwin" 
 
-4.2 make sure that your CPU target is "x86_64"
+4 make sure that your CPU target is "x86_64"
 
-5. modify TMainform.FormCreate method as following.
+5. **IMPORTANT** modify TMainform.FormCreate method as following.
+
+    procedure TMainform.FormCreate(Sender: TObject);
+    begin
+      {$INFO subprocess is set here, comment to use main program as subprocess}
+      {$ifdef darwin}
+      CefSingleProcess:=true;
+      {$else}
+      CefBrowserSubprocessPath := '.' + PathDelim + 'subprocess'{$IFDEF WINDOWS}+'.exe'{$ENDIF};
+      {$endif}
+    end; 
+
 This will enable single process mode, and an external sub process will not be needed
 
 6. compile the project ("simple" executable should generate)
