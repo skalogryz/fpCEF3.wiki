@@ -44,11 +44,17 @@ Here res instructions on how to compile a single process application base of LCL
     end; 
  
 This will enable single process mode, and an external sub process will not be needed
+
 6. compile the project ("simple" executable should generate)
+
 7. open simple.app bundle (you can do it by either using command line and "cd" into the bundle) or using Finder, you need to right-click and select "Show Package Content" in the opened popup window.
+
 8. in the bundle open "Contents" directory.
+
 9. create "Frameworks" directory there and enter it.
+
 10. copy "Chromium Embedded Framework" framework (available with a cefbuild, use 3.2743)
+
 11. go to simple.app/Contents
 
     cd simple.app/Contents/MacOS
