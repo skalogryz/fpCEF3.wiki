@@ -24,9 +24,13 @@ Here res instructions on how to compile a single process application base of LCL
 2.1. install or compile CEF Lazarus component. (install is not necessary, if you don't want to edit the component on the form) 
 3. open LCLSimple process
 4. go to Project Options 
+
 4.0. hit "Create Application Bundle" (you should see simple.app directory available in 
+
 4.1. make sure that your OS target is "darwin" 
+
 4.2. make sure that your CPU target is "x86_64"
+
 5. compile the project ("simple" executable should generate)
 6. open simple.app bundle (you can do it by either using command line and "cd" into the bundle) or using Finder, you need to right-click and select "Show Package Content" in the opened popup window.
 7. in the bundle open "Contents" directory.
@@ -42,6 +46,7 @@ Here res instructions on how to compile a single process application base of LCL
     cp ../../../simple ./
 
 12. Run the application 
+
 12.1. from command line, if you're in simple.app/Contents/MacOS folder simply run
 
     ./simple
