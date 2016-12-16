@@ -33,11 +33,17 @@ Here res instructions on how to compile a single process application base of LCL
 8. create "Frameworks" directory there and enter it.
 9. copy "Chromium Embedded Framework" framework (available with a cefbuild, use 3.2743)
 10. go to simple.app/Contents
+
     cd simple.app/Contents/MacOS
+
 11. delete symbolic link simple and copy the executable itself 
+
     rm simple
     cp ../../../simple ./
+
 12. Run the application 
 12.1. from command line, if you're in simple.app/Contents/MacOS folder simply run
+
     ./simple
+
 12.2. or from Finder - double click on simple.app 
