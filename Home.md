@@ -30,7 +30,7 @@ Here res instructions on how to compile a single process application base of LCL
 4.1. make sure that your OS target is "darwin" 
 
 4.2. make sure that your CPU target is "x86_64"
-5. *IMPORTANT* modify TMainform.FormCreate method as following.
+5. IMPORTANT: modify TMainform.FormCreate method as following.
 
     procedure TMainform.FormCreate(Sender: TObject);
     begin
