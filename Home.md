@@ -33,15 +33,7 @@ Here res instructions on how to compile a single process application base of LCL
 
 5. ***IMPORTANT*** modify TMainform.FormCreate method as following.
 
-    procedure TMainform.FormCreate(Sender: TObject);
-    begin
-      {$INFO subprocess is set here, comment to use main program as subprocess}
-      {$ifdef darwin}
-      CefSingleProcess:=true;
-      {$else}
-      CefBrowserSubprocessPath := '.' + PathDelim + 'subprocess'{$IFDEF WINDOWS}+'.exe'{$ENDIF};
-      {$endif}
-    end; 
+    
  
 This will enable single process mode, and an external sub process will not be needed
 
