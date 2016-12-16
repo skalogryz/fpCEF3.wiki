@@ -32,15 +32,16 @@ Here res instructions on how to compile a single process application base of LCL
 4.2. make sure that your CPU target is "x86_64"
 
 5. **IMPORTNANT** modify TMainform.FormCreate method as following.
-procedure TMainform.FormCreate(Sender: TObject);
-begin
-  {$INFO subprocess is set here, comment to use main program as subprocess}
-  {$ifdef darwin}
-  CefSingleProcess:=true;
-  {$else}
-  CefBrowserSubprocessPath := '.' + PathDelim + 'subprocess'{$IFDEF WINDOWS}+'.exe'{$ENDIF};
-  {$endif}
-end; 
+
+    procedure TMainform.FormCreate(Sender: TObject);
+    begin
+      {$INFO subprocess is set here, comment to use main program as subprocess}
+      {$ifdef darwin}
+      CefSingleProcess:=true;
+      {$else}
+      CefBrowserSubprocessPath := '.' + PathDelim + 'subprocess'{$IFDEF WINDOWS}+'.exe'{$ENDIF};
+      {$endif}
+    end; 
  
 This will enable single process mode, and an external sub process will not be needed
 
