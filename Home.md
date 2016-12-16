@@ -19,9 +19,9 @@ Whenever debugging version of the framework fails to detect the bundle, it would
 
 Here res instructions on how to compile a single process application base of LCLSimple example included in fpcef3 for Cocoa. 
 
-1 grab fpcef3 sources.
+1. grab fpcef3 sources.
 
-2 have Lazarus available (fpc 3.0.0 is recommended for 64-bit support)
+2. have Lazarus available (fpc 3.0.0 is recommended for 64-bit support)
 
 3. install or compile CEF Lazarus component. (install is not necessary, if you don't want to edit the component on the form) 
 
@@ -59,11 +59,11 @@ This will enable single process mode, and an external sub process will not be ne
 
 16. Run the application 
 
-17 from command line, if you're in simple.app/Contents/MacOS folder simply run
+16-1. from command line, if you're in simple.app/Contents/MacOS folder simply run
 
     ./simple
 
-18 or from Finder - double click on simple.app 
+16-2. or from Finder - double click on simple.app 
 
 ### Modified routine
     procedure TMainform.FormCreate(Sender: TObject);
