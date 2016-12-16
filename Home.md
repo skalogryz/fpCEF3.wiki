@@ -30,7 +30,6 @@ Here res instructions on how to compile a single process application base of LCL
 4.1. make sure that your OS target is "darwin" 
 
 4.2. make sure that your CPU target is "x86_64"
-
 5. *IMPORTANT* modify TMainform.FormCreate method as following.
 
     procedure TMainform.FormCreate(Sender: TObject);
@@ -45,24 +44,24 @@ Here res instructions on how to compile a single process application base of LCL
  
 This will enable single process mode, and an external sub process will not be needed
 
-5. compile the project ("simple" executable should generate)
-6. open simple.app bundle (you can do it by either using command line and "cd" into the bundle) or using Finder, you need to right-click and select "Show Package Content" in the opened popup window.
-7. in the bundle open "Contents" directory.
-8. create "Frameworks" directory there and enter it.
-9. copy "Chromium Embedded Framework" framework (available with a cefbuild, use 3.2743)
-10. go to simple.app/Contents
+6. compile the project ("simple" executable should generate)
+7. open simple.app bundle (you can do it by either using command line and "cd" into the bundle) or using Finder, you need to right-click and select "Show Package Content" in the opened popup window.
+8. in the bundle open "Contents" directory.
+9. create "Frameworks" directory there and enter it.
+10. copy "Chromium Embedded Framework" framework (available with a cefbuild, use 3.2743)
+11. go to simple.app/Contents
 
     cd simple.app/Contents/MacOS
 
-11. delete symbolic link simple and copy the executable itself 
+12. delete symbolic link simple and copy the executable itself 
 
     rm simple
     cp ../../../simple ./
 
-12. Run the application 
+13. Run the application 
 
-12.1. from command line, if you're in simple.app/Contents/MacOS folder simply run
+13.1. from command line, if you're in simple.app/Contents/MacOS folder simply run
 
     ./simple
 
-12.2. or from Finder - double click on simple.app 
+14.2. or from Finder - double click on simple.app 
