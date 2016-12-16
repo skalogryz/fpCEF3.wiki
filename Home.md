@@ -20,18 +20,22 @@ Whenever debugging version of the framework fails to detect the bundle, it would
 Here res instructions on how to compile a single process application base of LCLSimple example included in fpcef3 for Cocoa. 
 
 1. grab fpcef3 sources.
+
 2. have Lazarus available (fpc 3.0.0 is recommended for 64-bit support)
-2.1 install or compile CEF Lazarus component. (install is not necessary, if you don't want to edit the component on the form) 
+
+3. install or compile CEF Lazarus component. (install is not necessary, if you don't want to edit the component on the form) 
+
 3. open LCLSimple project, available in "Examples" directory of fpcef3
+
 4. go to Project Options 
 
-4 hit "Create Application Bundle" (you should see simple.app directory available in 
+5. hit "Create Application Bundle" (you should see simple.app directory available in 
 
-4 make sure that your OS target is "darwin" 
+6. make sure that your OS target is "darwin" 
 
-4 make sure that your CPU target is "x86_64"
+7. make sure that your CPU target is "x86_64"
 
-5. **IMPORTANT** modify TMainform.FormCreate method as following.
+8. **IMPORTANT** modify TMainform.FormCreate method as following.
 
     procedure TMainform.FormCreate(Sender: TObject);
     begin
