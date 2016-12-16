@@ -22,7 +22,7 @@ Here res instructions on how to compile a single process application base of LCL
 1. grab fpcef3 sources.
 2. have Lazarus available (fpc 3.0.0 is recommended for 64-bit support)
 2.1. install or compile CEF Lazarus component. (install is not necessary, if you don't want to edit the component on the form) 
-3. open LCLSimple process
+3. open LCLSimple project, available in "Examples" directory of fpcef3
 4. go to Project Options 
 
 4.0. hit "Create Application Bundle" (you should see simple.app directory available in 
