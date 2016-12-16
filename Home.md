@@ -46,7 +46,6 @@ Here res instructions on how to compile a single process application base of LCL
       CefBrowserSubprocessPath := '.' + PathDelim + 'subprocess'{$IFDEF WINDOWS}+'.exe'{$ENDIF};
       {$endif}
     end; 
-
 This will enable single process mode, and an external sub process will not be needed
 
 6. compile the project ("simple" executable should generate)
