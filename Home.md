@@ -36,36 +36,34 @@ Here res instructions on how to compile a single process application base of LCL
 7. make sure that your CPU target is "x86_64"
 
 8. **IMPORTANT** modify TMainform.FormCreate method as following.
-
-
 This will enable single process mode, and an external sub process will not be needed
 
-6. compile the project ("simple" executable should generate)
+9. compile the project ("simple" executable should generate)
 
-7. open simple.app bundle (you can do it by either using command line and "cd" into the bundle) or using Finder, you need to right-click and select "Show Package Content" in the opened popup window.
+10. open simple.app bundle (you can do it by either using command line and "cd" into the bundle) or using Finder, you need to right-click and select "Show Package Content" in the opened popup window.
 
-8. in the bundle open "Contents" directory.
+11. in the bundle open "Contents" directory.
 
-9. create "Frameworks" directory there and enter it.
+12. create "Frameworks" directory there and enter it.
 
-10. copy "Chromium Embedded Framework" framework (available with a cefbuild, use 3.2743)
+13. copy "Chromium Embedded Framework" framework (available with a cefbuild, use 3.2743)
 
-11. go to simple.app/Contents
+14. go to simple.app/Contents
 
     cd simple.app/Contents/MacOS
 
-12. delete symbolic link simple and copy the executable itself 
+15. delete symbolic link simple and copy the executable itself 
 
     rm simple
     cp ../../../simple ./
 
-13. Run the application 
+16. Run the application 
 
-13.1 from command line, if you're in simple.app/Contents/MacOS folder simply run
+17 from command line, if you're in simple.app/Contents/MacOS folder simply run
 
     ./simple
 
-14.2 or from Finder - double click on simple.app 
+18 or from Finder - double click on simple.app 
 
 ### Modified routine
     procedure TMainform.FormCreate(Sender: TObject);
