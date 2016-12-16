@@ -31,7 +31,7 @@ Here res instructions on how to compile a single process application base of LCL
 
 4.2 make sure that your CPU target is "x86_64"
 
-5. ***IMPORTANT*** modify TMainform.FormCreate method as following.
+5. modify TMainform.FormCreate method as following.
 This will enable single process mode, and an external sub process will not be needed
 
 6. compile the project ("simple" executable should generate)
