@@ -12,6 +12,15 @@ The example is based of LCLSimple and Subprocess (which comes as a default CEF s
 
 2. make sure to setup compilation target to OS "darwin", CPU "x86_64"
 
+3. Create the application bundle for subprocess. You should see subprocess.app directory created.
+in "Finder" you should be able to right-click on the subprocess.app and select "Show Package Contents" 
+
+4. compile project and copy "subprocess" executable into the bundle under "Contants/MacOS" 
+
+5. open and edit "Info.plist". You should be able to edit it using Xcode
+
+6. Add a new parameter "Application is agent (UIElement)" for subprocess.app "Info.plist"
+
 ### LCLSimple
 3. open LCLSimple project, available in "Examples" directory of fpcef3
 
