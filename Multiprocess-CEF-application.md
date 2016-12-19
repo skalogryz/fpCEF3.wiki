@@ -43,6 +43,8 @@ This will enable single process mode, and an external sub process will not be ne
 
 13. copy "Chromium Embedded Framework" framework (available with a cefbuild, use 3.2743)
 
+14. copy "subprocess.app" to the directory.
+
 14. go to simple.app/Contents
 
     cd simple.app/Contents/MacOS
@@ -73,3 +75,7 @@ This will enable single process mode, and an external sub process will not be ne
       CefBrowserSubprocessPath := '.' + PathDelim + 'subprocess'{$IFDEF WINDOWS}+'.exe'{$ENDIF};
       {$endif}
     end; 
+
+## Notes
+
+* CEF library expects that the subprocess application bundle and executable would be named "<APPNAME> Helper". In this particular case that means that it would be named "Simple Helper". If you don't provide the bundle it will attempt to create it for you :(  But if you following the naming convention (i.e. would rename subprocess executable and the bundle into "Simple Helper", then you don't have to provide CefBrowserSubProcess path at all, as CEF framework will look-up in default paths.
