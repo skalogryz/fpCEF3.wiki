@@ -26,11 +26,11 @@ in "Finder" you should be able to right-click on the subprocess.app and select "
 
 4. go to Project Options 
 
-5. hit "Create Application Bundle" (you should see simple.app directory available in 
+4.1. hit "Create Application Bundle" (you should see simple.app directory available in 
 
-6. make sure that your OS target is "darwin" 
+4.2. make sure that your OS target is "darwin" 
 
-7. make sure that your CPU target is "x86_64"
+4.3. make sure that your CPU target is "x86_64"
 
 8. **IMPORTANT** modify TMainform.FormCreate method as following (see [Modified routine](#modified-routine) below).
 This will enable single process mode, and an external sub process will not be needed
