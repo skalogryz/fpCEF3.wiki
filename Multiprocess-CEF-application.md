@@ -31,18 +31,7 @@ in "Finder" you should be able to right-click on the subprocess.app and select "
 6. **IMPORTANT** modify TMainform.FormCreate method as following (see [Modified routine](#modified-routine) below).
 This will enable single process mode, and an external sub process will not be needed
     
-    procedure TMainform.FormCreate(Sender: TObject);
-    begin
-      {$INFO subprocess is set here, comment to use main program as subprocess}
-      {$ifdef darwin}
-      CefBrowserSubprocessPath :=
-        ExtractFileDir(ExtractFileDir(ExpandFileName(Paramstr(0))))
-        +PathDelim+'Frameworks/subprocess.app/Contents/MacOS/subprocess';
-        ;
-      {$else}
-      CefBrowserSubprocessPath := '.' + PathDelim + 'subprocess'{$IFDEF WINDOWS}+'.exe'{$ENDIF};
-      {$endif}
-    end;
+
 
 9. compile the project ("simple" executable should generate)
 
@@ -76,7 +65,10 @@ This will enable single process mode, and an external sub process will not be ne
     begin
       {$INFO subprocess is set here, comment to use main program as subprocess}
       {$ifdef darwin}
-      CefSingleProcess:=true;
+      CefBrowserSubprocessPath :=
+        ExtractFileDir(ExtractFileDir(ExpandFileName(Paramstr(0))))
+        +PathDelim+'Frameworks/subprocess.app/Contents/MacOS/subprocess';
+        ;
       {$else}
       CefBrowserSubprocessPath := '.' + PathDelim + 'subprocess'{$IFDEF WINDOWS}+'.exe'{$ENDIF};
       {$endif}
