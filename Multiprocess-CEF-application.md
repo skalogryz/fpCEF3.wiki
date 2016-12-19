@@ -6,7 +6,11 @@ The example is based of LCLSimple and Subprocess (which comes as a default CEF s
 2. have Lazarus available (fpc 3.0.0 is recommended for 64-bit support)
 
 3. install or compile CEF Lazarus component. (install is not necessary, if you don't want to edit the component on the form) 
+
 ### Subprocess
+1. open subprocess
+
+2. make sure to setup compilation target to OS "darwin", CPU "x86_64"
 
 ### LCLSimple
 3. open LCLSimple project, available in "Examples" directory of fpcef3
