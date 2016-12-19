@@ -30,6 +30,7 @@ in "Finder" you should be able to right-click on the subprocess.app and select "
 
 6. **IMPORTANT** modify TMainform.FormCreate method as following (see [Modified routine](#modified-routine) below).
 This will enable single process mode, and an external sub process will not be needed
+
     procedure TMainform.FormCreate(Sender: TObject);
     begin
       {$INFO subprocess is set here, comment to use main program as subprocess}
