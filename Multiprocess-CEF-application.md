@@ -24,16 +24,24 @@ in "Finder" you should be able to right-click on the subprocess.app and select "
 ### LCLSimple
 3. open LCLSimple project, available in "Examples" directory of fpcef3
 
-4. go to Project Options 
+4. make sure to setup compilation target to OS "darwin", CPU "x86_64"
 
-4.1. hit "Create Application Bundle" (you should see simple.app directory available in 
+5. hit "Create Application Bundle" (you should see simple.app directory available) 
 
-4.2. make sure that your OS target is "darwin" 
-
-4.3. make sure that your CPU target is "x86_64"
-
-8. **IMPORTANT** modify TMainform.FormCreate method as following (see [Modified routine](#modified-routine) below).
+6. **IMPORTANT** modify TMainform.FormCreate method as following (see [Modified routine](#modified-routine) below).
 This will enable single process mode, and an external sub process will not be needed
+    procedure TMainform.FormCreate(Sender: TObject);
+    begin
+      {$INFO subprocess is set here, comment to use main program as subprocess}
+      {$ifdef darwin}
+      CefBrowserSubprocessPath :=
+        ExtractFileDir(ExtractFileDir(ExpandFileName(Paramstr(0))))
+        +PathDelim+'Frameworks/subprocess.app/Contents/MacOS/subprocess';
+        ;
+      {$else}
+      CefBrowserSubprocessPath := '.' + PathDelim + 'subprocess'{$IFDEF WINDOWS}+'.exe'{$ENDIF};
+      {$endif}
+    end;
 
 9. compile the project ("simple" executable should generate)
 
