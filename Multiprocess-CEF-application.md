@@ -10,7 +10,7 @@ The example is based of LCLSimple and Subprocess (which comes as a default CEF s
 ### Subprocess
 1. open subprocess
 
-2. make sure to setup compilation target to OS "darwin", CPU "x86_64" and WidgetSet macro to Cocoa even though this subprocess is not an LCL widget based app. ( Otherwise compiler will choke on CarbonProc unit)
+2. make sure to setup compilation target to OS "darwin", CPU "x86_64", and LCLWidgetSet macro to Cocoa even though this subprocess is not an LCL widget based app. (Otherwise compiler will choke on CarbonProc unit)
 
 3. Create the application bundle for subprocess. You should see subprocess.app directory created.
 in "Finder" you should be able to right-click on the subprocess.app and select "Show Package Contents" 
